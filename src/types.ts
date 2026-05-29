@@ -22,7 +22,7 @@ export type ErrorType =
   | "config_error"
   | "webhook_validation_error";
 
-/** Structured error returned by every AdyenClient API call. */
+/** Structured error returned by every Adyen API call. */
 export class AdyenError extends Error {
   public readonly type: ErrorType;
   public readonly status: number | null;

@@ -76,14 +76,14 @@ export {
 } from "./webhooks/index.js";
 
 /**
- * AdyenClient — production-grade Adyen Payments Platform client.
+ * Adyen — production-grade Adyen Payments Platform client.
  *
  * All API calls return `Promise<Result<T>>` — a discriminated union of
  * `{ ok: true; data: T }` or `{ ok: false; error: AdyenError }`.
  *
  * @example
  * ```ts
- * const client = new AdyenClient({ apiKey: "test_..." });
+ * const client = new Adyen({ apiKey: "test_..." });
  *
  * const result = await client.checkout.sessions.create({
  *   amount: { currency: "EUR", value: 1000 },
@@ -99,7 +99,7 @@ export {
  * }
  * ```
  */
-export class AdyenClient {
+export class Adyen {
   readonly #config: AdyenConfig;
 
   constructor(input: AdyenConfigInput) {

@@ -1,16 +1,16 @@
 {
-  "name": "adyen-client",
+  "name": "adyen-sdk",
   "version": "1.0.0",
   "description": "Production-grade TypeScript/Node.js client for the Adyen Payments Platform — all endpoints, webhooks, and financial product APIs.",
   "author": "Kanishka Naik",
   "license": "MIT",
-  "homepage": "https://github.com/iamkanishka/adyen-client#readme",
+  "homepage": "https://github.com/iamkanishka/adyen-sdk#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/iamkanishka/adyen-client.git"
+    "url": "https://github.com/iamkanishka/adyen-sdk.git"
   },
   "bugs": {
-    "url": "https://github.com/iamkanishka/adyen-client/issues"
+    "url": "https://github.com/iamkanishka/adyen-sdk/issues"
   },
   "keywords": [
     "adyen",

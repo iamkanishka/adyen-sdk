@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
-import { AdyenClient } from "../src/index.js";
+import { Adyen } from "../src/index.js";
 import { http, HttpResponse } from "./mocks/handlers.js";
 import { server } from "./mocks/server.js";
 
@@ -14,17 +14,17 @@ const TERMINAL_BASE = "https://terminal-api-test.adyen.com";
 const PAL_BASE = "https://pal-test.adyen.com";
 const CA_BASE = "https://ca-test.adyen.com";
 
-let client: AdyenClient;
+let client: Adyen;
 
 beforeAll(() => {
-  client = new AdyenClient({ apiKey: "test_key_123", maxRetries: 0 });
+  client = new Adyen({ apiKey: "test_key_123", maxRetries: 0 });
 });
 
 // ─── Constructor ─────────────────────────────────────────────────────────────
 
-describe("AdyenClient constructor", () => {
+describe("Adyen constructor", () => {
   it("creates a client with default config", () => {
-    const c = new AdyenClient({ apiKey: "k" });
+    const c = new Adyen({ apiKey: "k" });
     expect(c.config.environment).toBe("test");
     expect(c.config.timeout).toBe(30_000);
     expect(c.config.maxRetries).toBe(3);
@@ -32,7 +32,7 @@ describe("AdyenClient constructor", () => {
   });
 
   it("accepts custom config", () => {
-    const c = new AdyenClient({
+    const c = new Adyen({
       apiKey: "k",
       environment: "live",
       merchantAccount: "MERCH",
@@ -44,11 +44,11 @@ describe("AdyenClient constructor", () => {
   });
 
   it("throws on empty apiKey", () => {
-    expect(() => new AdyenClient({ apiKey: "" })).toThrow("apiKey is required");
+    expect(() => new Adyen({ apiKey: "" })).toThrow("apiKey is required");
   });
 
   it("config is accessible", () => {
-    const c = new AdyenClient({ apiKey: "k" });
+    const c = new Adyen({ apiKey: "k" });
     expect(c.config.apiKey).toBe("k");
   });
 });

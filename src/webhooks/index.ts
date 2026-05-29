@@ -124,7 +124,7 @@ export async function dispatch(payload: WebhookPayload, handler: EventHandler): 
     } catch (e: unknown) {
       const message = e instanceof Error ? e.message : String(e);
       // eslint-disable-next-line no-console
-      console.error(`[adyen-client] Webhook handler threw for event ${item.eventCode}: ${message}`);
+      console.error(`[adyen-sdk] Webhook handler threw for event ${item.eventCode}: ${message}`);
     }
   }
 }
@@ -152,7 +152,7 @@ export async function process(rawBody: string, opts: WebhookHandlerOptions): Pro
  * @example
  * ```ts
  * import express from "express";
- * import { createWebhookMiddleware } from "adyen-client/webhooks";
+ * import { createWebhookMiddleware } from "adyen-sdk/webhooks";
  *
  * const app = express();
  *
@@ -187,7 +187,7 @@ export function createWebhookMiddleware(opts: WebhookHandlerOptions) {
     } catch (e: unknown) {
       if (e instanceof AdyenError && e.type === "webhook_validation_error") {
         // eslint-disable-next-line no-console
-        console.warn(`[adyen-client] Webhook rejected: ${e.message}`);
+        console.warn(`[adyen-sdk] Webhook rejected: ${e.message}`);
         res.setHeader("Content-Type", "application/json");
         res.writeHead(401);
         res.end(JSON.stringify({ error: e.message }));

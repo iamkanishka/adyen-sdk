@@ -43,10 +43,10 @@ describe("get()", () => {
     expect(result.ok).toBe(true);
   });
 
-  it("sends User-Agent header matching adyen-client", async () => {
+  it("sends User-Agent header matching adyen-sdk", async () => {
     server.use(
       http.get(`${BASE}/v72/ua`, ({ request }) => {
-        expect(request.headers.get("user-agent")).toMatch(/adyen-client/);
+        expect(request.headers.get("user-agent")).toMatch(/adyen-sdk/);
         return HttpResponse.json({});
       }),
     );

@@ -189,7 +189,7 @@ function buildHeaders(config: AdyenConfig, idempotencyKey?: string): Record<stri
     "Content-Type": "application/json",
     Accept: "application/json",
     "X-API-Key": config.apiKey,
-    "User-Agent": `adyen-client/0.1.0 node/${process.version}`,
+    "User-Agent": `adyen-sdk/0.1.0 node/${process.version}`,
   };
   if (idempotencyKey) {
     headers["Idempotency-Key"] = idempotencyKey;

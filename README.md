@@ -1,6 +1,6 @@
-# adyen-client
+# adyen-sdk
 
-[![npm](https://img.shields.io/npm/v/adyen-client.svg)](https://npmjs.com/package/adyen-client)
+[![npm](https://img.shields.io/npm/v/adyen-sdk.svg)](https://npmjs.com/package/adyen-sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **Production-grade TypeScript/Node.js client for the Adyen Payments Platform.**
@@ -14,7 +14,7 @@ rate limiting, and telemetry.
 ## Installation
 
 ```bash
-npm install adyen-client
+npm install adyen-sdk
 ```
 
 Node.js ≥ 18 required (uses native `fetch` and `crypto`).
@@ -24,9 +24,9 @@ Node.js ≥ 18 required (uses native `fetch` and `crypto`).
 ## Quick Start
 
 ```typescript
-import { AdyenClient } from "adyen-client";
+import { Adyen } from "adyen-sdk";
 
-const client = new AdyenClient({
+const client = new Adyen({
   apiKey: process.env.ADYEN_API_KEY!,
   environment: "test",           // "test" | "live"
   merchantAccount: "YourMerchantECOM",
@@ -94,7 +94,7 @@ if (result.ok) {
 ## Configuration
 
 ```typescript
-const client = new AdyenClient({
+const client = new Adyen({
   apiKey: "AQEyhmfxK...",        // Required
   environment: "test",           // "test" | "live"
   merchantAccount: "YourMerchant",
@@ -154,7 +154,7 @@ await client.checkout.utility.getApplePaySession(params);
 ### Webhooks
 
 ```typescript
-import { createWebhookMiddleware, EventCode } from "adyen-client/webhooks";
+import { createWebhookMiddleware, EventCode } from "adyen-sdk/webhooks";
 
 // Express middleware
 app.post("/webhooks/adyen",
@@ -176,7 +176,7 @@ app.post("/webhooks/adyen",
 Manual validation:
 
 ```typescript
-import { validateHmac, parseWebhookBody, dispatch } from "adyen-client/webhooks";
+import { validateHmac, parseWebhookBody, dispatch } from "adyen-sdk/webhooks";
 
 const payload = parseWebhookBody(rawBody);
 // validateAllHmac throws AdyenError on invalid signature
@@ -187,7 +187,7 @@ await dispatch(payload, myHandler);
 Balance Platform webhooks sign the full body:
 
 ```typescript
-import { validateBalancePlatformHmac } from "adyen-client/webhooks";
+import { validateBalancePlatformHmac } from "adyen-sdk/webhooks";
 
 const isValid = validateBalancePlatformHmac(rawBody, receivedHmac, hmacKey);
 ```
@@ -287,8 +287,8 @@ await client.classicFund.payoutAccountHolder(params, client.config);
 ### Functional style (no class instance needed)
 
 ```typescript
-import { sessions, modifications } from "adyen-client";
-import { buildConfig } from "adyen-client";
+import { sessions, modifications } from "adyen-sdk";
+import { buildConfig } from "adyen-sdk";
 
 const config = buildConfig({ apiKey: "...", environment: "test" });
 
@@ -337,10 +337,10 @@ Dual-published. Works in ESM and CommonJS:
 
 ```js
 // ESM
-import { AdyenClient } from "adyen-client";
+import { Adyen } from "adyen-sdk";
 
 // CJS
-const { AdyenClient } = require("adyen-client");
+const { Adyen } = require("adyen-sdk");
 ```
 
 ---
