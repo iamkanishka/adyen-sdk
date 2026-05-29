@@ -1,0 +1,9 @@
+src/
+tests/
+coverage/
+.eslintrc.cjs
+.prettierrc.json
+jest.config.cjs
+tsconfig*.json
+.github/
+*.test.ts
