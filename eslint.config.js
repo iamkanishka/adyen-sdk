@@ -104,7 +104,7 @@ export default tseslint.config(
     languageOptions: {
       globals: { ...globals.node },
       parserOptions: {
-        project: "./tsconfig.test.json",
+        project: "./tests/tsconfig.test.json",
         tsconfigRootDir: import.meta.dirname,
       },
     },
