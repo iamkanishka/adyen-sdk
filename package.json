@@ -4,13 +4,13 @@
   "description": "Production-grade TypeScript/Node.js client for the Adyen Payments Platform — all endpoints, webhooks, and financial product APIs.",
   "author": "Your Name <you@example.com>",
   "license": "MIT",
-  "homepage": "https://github.com/your-org/adyen-client#readme",
+  "homepage": "https://github.com/iamkanishka/adyen-client#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/adyen-client.git"
+    "url": "https://github.com/iamkanishka/adyen-client.git"
   },
   "bugs": {
-    "url": "https://github.com/your-org/adyen-client/issues"
+    "url": "https://github.com/iamkanishka/adyen-client/issues"
   },
   "keywords": [
     "adyen",
