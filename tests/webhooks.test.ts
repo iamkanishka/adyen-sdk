@@ -95,7 +95,9 @@ describe("computeHmac", () => {
 
   it("handles missing optional fields gracefully", () => {
     const baseItem = makeItem();
-    const item = { ...baseItem } as { -readonly [K in keyof typeof baseItem]: (typeof baseItem)[K] };
+    const item = { ...baseItem } as {
+      -readonly [K in keyof typeof baseItem]: (typeof baseItem)[K];
+    };
     delete item.originalReference;
     expect(() => computeHmac(item, HMAC_KEY)).not.toThrow();
   });

@@ -254,26 +254,17 @@ export const recurring = {
 
 export const orders = {
   /** Get the balance of a gift card. */
-  getBalance(
-    params: GetBalanceRequest,
-    config: AdyenConfig,
-  ): Promise<Result<GetBalanceResponse>> {
+  getBalance(params: GetBalanceRequest, config: AdyenConfig): Promise<Result<GetBalanceResponse>> {
     return post(`${urls.checkout(config)}/paymentMethods/balance`, params, { config });
   },
 
   /** Create a partial-payment order. */
-  create(
-    params: CreateOrderRequest,
-    config: AdyenConfig,
-  ): Promise<Result<CreateOrderResponse>> {
+  create(params: CreateOrderRequest, config: AdyenConfig): Promise<Result<CreateOrderResponse>> {
     return post(`${urls.checkout(config)}/orders`, params, { config });
   },
 
   /** Cancel a partial-payment order. */
-  cancel(
-    params: CancelOrderRequest,
-    config: AdyenConfig,
-  ): Promise<Result<CancelOrderResponse>> {
+  cancel(params: CancelOrderRequest, config: AdyenConfig): Promise<Result<CancelOrderResponse>> {
     return post(`${urls.checkout(config)}/orders/cancel`, params, { config });
   },
 };
@@ -290,10 +281,7 @@ export const donations = {
   },
 
   /** Make a donation. */
-  create(
-    params: CreateDonationRequest,
-    config: AdyenConfig,
-  ): Promise<Result<DonationResponse>> {
+  create(params: CreateDonationRequest, config: AdyenConfig): Promise<Result<DonationResponse>> {
     return post(`${urls.checkout(config)}/donations`, params, { config });
   },
 };

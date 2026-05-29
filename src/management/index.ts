@@ -150,7 +150,11 @@ export const users = {
   ): Promise<Result<ManagementUser>> {
     return post(`${urls.management(config)}/companies/${companyId}/users`, params, { config });
   },
-  getCompany(companyId: string, userId: string, config: AdyenConfig): Promise<Result<ManagementUser>> {
+  getCompany(
+    companyId: string,
+    userId: string,
+    config: AdyenConfig,
+  ): Promise<Result<ManagementUser>> {
     return get(`${urls.management(config)}/companies/${companyId}/users/${userId}`, { config });
   },
   updateCompany(
@@ -178,7 +182,11 @@ export const users = {
   ): Promise<Result<ManagementUser>> {
     return post(`${urls.management(config)}/merchants/${merchantId}/users`, params, { config });
   },
-  getMerchant(merchantId: string, userId: string, config: AdyenConfig): Promise<Result<ManagementUser>> {
+  getMerchant(
+    merchantId: string,
+    userId: string,
+    config: AdyenConfig,
+  ): Promise<Result<ManagementUser>> {
     return get(`${urls.management(config)}/merchants/${merchantId}/users/${userId}`, { config });
   },
   updateMerchant(
@@ -202,7 +210,10 @@ export const apiCredentials = {
   getMyOrigins(config: AdyenConfig): Promise<Result<PaginatedResponse<AllowedOrigin>>> {
     return get(`${urls.management(config)}/me/allowedOrigins`, { config });
   },
-  addMyOrigin(params: AddAllowedOriginRequest, config: AdyenConfig): Promise<Result<AllowedOrigin>> {
+  addMyOrigin(
+    params: AddAllowedOriginRequest,
+    config: AdyenConfig,
+  ): Promise<Result<AllowedOrigin>> {
     return post(`${urls.management(config)}/me/allowedOrigins`, params, { config });
   },
   getMyOrigin(originId: string, config: AdyenConfig): Promise<Result<AllowedOrigin>> {
@@ -215,7 +226,10 @@ export const apiCredentials = {
     return post(`${urls.management(config)}/me/generateClientKey`, {}, { config });
   },
   // Company level
-  listCompany(companyId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<ApiCredential>>> {
+  listCompany(
+    companyId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<ApiCredential>>> {
     return get(`${urls.management(config)}/companies/${companyId}/apiCredentials`, { config });
   },
   createCompany(
@@ -271,7 +285,10 @@ export const apiCredentials = {
     );
   },
   // Merchant level
-  listMerchant(merchantId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<ApiCredential>>> {
+  listMerchant(
+    merchantId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<ApiCredential>>> {
     return get(`${urls.management(config)}/merchants/${merchantId}/apiCredentials`, { config });
   },
   createMerchant(
@@ -424,7 +441,12 @@ export const apiCredentials = {
 export const payoutSettings = {
   add(
     merchantId: string,
-    params: { transferInstrumentId: string; active?: boolean; enabled?: boolean; priority?: string },
+    params: {
+      transferInstrumentId: string;
+      active?: boolean;
+      enabled?: boolean;
+      priority?: string;
+    },
     config: AdyenConfig,
   ): Promise<Result<PayoutSetting>> {
     return post(`${urls.management(config)}/merchants/${merchantId}/payoutSettings`, params, {
@@ -469,10 +491,17 @@ export const webhooksManagement = {
   ): Promise<Result<WebhookSettings>> {
     return post(`${urls.management(config)}/companies/${companyId}/webhooks`, params, { config });
   },
-  listCompany(companyId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<WebhookSettings>>> {
+  listCompany(
+    companyId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<WebhookSettings>>> {
     return get(`${urls.management(config)}/companies/${companyId}/webhooks`, { config });
   },
-  getCompany(companyId: string, webhookId: string, config: AdyenConfig): Promise<Result<WebhookSettings>> {
+  getCompany(
+    companyId: string,
+    webhookId: string,
+    config: AdyenConfig,
+  ): Promise<Result<WebhookSettings>> {
     return get(`${urls.management(config)}/companies/${companyId}/webhooks/${webhookId}`, {
       config,
     });
@@ -489,11 +518,7 @@ export const webhooksManagement = {
       { config },
     );
   },
-  deleteCompany(
-    companyId: string,
-    webhookId: string,
-    config: AdyenConfig,
-  ): Promise<Result<null>> {
+  deleteCompany(companyId: string, webhookId: string, config: AdyenConfig): Promise<Result<null>> {
     return del(`${urls.management(config)}/companies/${companyId}/webhooks/${webhookId}`, {
       config,
     });
@@ -529,7 +554,10 @@ export const webhooksManagement = {
   ): Promise<Result<WebhookSettings>> {
     return post(`${urls.management(config)}/merchants/${merchantId}/webhooks`, params, { config });
   },
-  listMerchant(merchantId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<WebhookSettings>>> {
+  listMerchant(
+    merchantId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<WebhookSettings>>> {
     return get(`${urls.management(config)}/merchants/${merchantId}/webhooks`, { config });
   },
   getMerchant(
@@ -601,12 +629,19 @@ export const paymentMethods = {
       { config },
     );
   },
-  list(merchantId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<PaymentMethodSettings>>> {
+  list(
+    merchantId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<PaymentMethodSettings>>> {
     return get(`${urls.management(config)}/merchants/${merchantId}/paymentMethodSettings`, {
       config,
     });
   },
-  get(merchantId: string, methodId: string, config: AdyenConfig): Promise<Result<PaymentMethodSettings>> {
+  get(
+    merchantId: string,
+    methodId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaymentMethodSettings>> {
     return get(
       `${urls.management(config)}/merchants/${merchantId}/paymentMethodSettings/${methodId}`,
       { config },
@@ -695,14 +730,26 @@ export const terminals = {
 
 interface TerminalOrdersApi {
   listModels: () => Promise<Result<PaginatedResponse<{ description?: string; id?: string }>>>;
-  listProducts: (query?: Record<string, string | number | boolean>) => Promise<Result<PaginatedResponse<{ description?: string; id?: string; name?: string }>>>;
+  listProducts: (
+    query?: Record<string, string | number | boolean>,
+  ) => Promise<Result<PaginatedResponse<{ description?: string; id?: string; name?: string }>>>;
   listBillingEntities: () => Promise<Result<PaginatedResponse<{ id?: string; name?: string }>>>;
-  listShippingLocations: () => Promise<Result<PaginatedResponse<{ address?: Record<string, string>; id?: string; name?: string }>>>;
-  createShippingLocation: (params: { address: Record<string, string>; name: string }) => Promise<Result<{ id?: string; name?: string }>>;
+  listShippingLocations: () => Promise<
+    Result<PaginatedResponse<{ address?: Record<string, string>; id?: string; name?: string }>>
+  >;
+  createShippingLocation: (params: {
+    address: Record<string, string>;
+    name: string;
+  }) => Promise<Result<{ id?: string; name?: string }>>;
   create: (params: CreateTerminalOrderRequest) => Promise<Result<TerminalOrder>>;
-  list: (query?: Record<string, string | number | boolean>) => Promise<Result<PaginatedResponse<TerminalOrder>>>;
+  list: (
+    query?: Record<string, string | number | boolean>,
+  ) => Promise<Result<PaginatedResponse<TerminalOrder>>>;
   get: (orderId: string) => Promise<Result<TerminalOrder>>;
-  update: (orderId: string, params: Partial<CreateTerminalOrderRequest>) => Promise<Result<TerminalOrder>>;
+  update: (
+    orderId: string,
+    params: Partial<CreateTerminalOrderRequest>,
+  ) => Promise<Result<TerminalOrder>>;
   cancel: (orderId: string) => Promise<Result<TerminalOrder>>;
 }
 
@@ -725,8 +772,7 @@ function terminalOrders(
     get: (orderId: string) => get(`${base}/terminalOrders/${orderId}`, { config }),
     update: (orderId: string, params) =>
       patch(`${base}/terminalOrders/${orderId}`, params, { config }),
-    cancel: (orderId: string) =>
-      post(`${base}/terminalOrders/${orderId}/cancel`, {}, { config }),
+    cancel: (orderId: string) => post(`${base}/terminalOrders/${orderId}/cancel`, {}, { config }),
   };
 }
 
@@ -918,7 +964,10 @@ export const androidFiles = {
       config,
     });
   },
-  listCertificates(companyId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<AndroidCertificate>>> {
+  listCertificates(
+    companyId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<AndroidCertificate>>> {
     return get(`${urls.management(config)}/companies/${companyId}/androidCertificates`, { config });
   },
   uploadCertificate(
@@ -944,12 +993,19 @@ export const splitConfigurations = {
       config,
     });
   },
-  list(merchantId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<SplitConfiguration>>> {
+  list(
+    merchantId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<SplitConfiguration>>> {
     return get(`${urls.management(config)}/merchants/${merchantId}/splitConfigurations`, {
       config,
     });
   },
-  get(merchantId: string, configId: string, config: AdyenConfig): Promise<Result<SplitConfiguration>> {
+  get(
+    merchantId: string,
+    configId: string,
+    config: AdyenConfig,
+  ): Promise<Result<SplitConfiguration>> {
     return get(
       `${urls.management(config)}/merchants/${merchantId}/splitConfigurations/${configId}`,
       { config },
@@ -1032,7 +1088,10 @@ export const balanceControl = {
       { config },
     );
   },
-  transfer(params: BalanceTransferRequest, config: AdyenConfig): Promise<Result<BalanceTransferResponse>> {
+  transfer(
+    params: BalanceTransferRequest,
+    config: AdyenConfig,
+  ): Promise<Result<BalanceTransferResponse>> {
     return post(`${balanceControlBase(config.environment)}/balanceTransfers`, params, { config });
   },
 };

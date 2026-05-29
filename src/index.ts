@@ -136,8 +136,7 @@ export class AdyenClient {
         payments.create(params, this.#config, idempotencyKey),
       submitDetails: (
         params: Parameters<typeof payments.submitDetails>[0],
-      ): ReturnType<typeof payments.submitDetails> =>
-        payments.submitDetails(params, this.#config),
+      ): ReturnType<typeof payments.submitDetails> => payments.submitDetails(params, this.#config),
       getCardDetails: (
         params: Parameters<typeof payments.getCardDetails>[0],
       ): ReturnType<typeof payments.getCardDetails> =>
@@ -209,12 +208,10 @@ export class AdyenClient {
       getBalance: (
         params: Parameters<typeof orders.getBalance>[0],
       ): ReturnType<typeof orders.getBalance> => orders.getBalance(params, this.#config),
-      create: (
-        params: Parameters<typeof orders.create>[0],
-      ): ReturnType<typeof orders.create> => orders.create(params, this.#config),
-      cancel: (
-        params: Parameters<typeof orders.cancel>[0],
-      ): ReturnType<typeof orders.cancel> => orders.cancel(params, this.#config),
+      create: (params: Parameters<typeof orders.create>[0]): ReturnType<typeof orders.create> =>
+        orders.create(params, this.#config),
+      cancel: (params: Parameters<typeof orders.cancel>[0]): ReturnType<typeof orders.cancel> =>
+        orders.cancel(params, this.#config),
     },
     donations: {
       listCampaigns: (
@@ -254,17 +251,14 @@ export class AdyenClient {
       binLookup.get3dsAvailability(p, this.#config),
     getCostEstimate: (
       p: Parameters<typeof binLookup.getCostEstimate>[0],
-    ): ReturnType<typeof binLookup.getCostEstimate> =>
-      binLookup.getCostEstimate(p, this.#config),
+    ): ReturnType<typeof binLookup.getCostEstimate> => binLookup.getCostEstimate(p, this.#config),
   };
 
   readonly disputes = {
-    accept: (
-      p: Parameters<typeof disputes.accept>[0],
-    ): ReturnType<typeof disputes.accept> => disputes.accept(p, this.#config),
-    defend: (
-      p: Parameters<typeof disputes.defend>[0],
-    ): ReturnType<typeof disputes.defend> => disputes.defend(p, this.#config),
+    accept: (p: Parameters<typeof disputes.accept>[0]): ReturnType<typeof disputes.accept> =>
+      disputes.accept(p, this.#config),
+    defend: (p: Parameters<typeof disputes.defend>[0]): ReturnType<typeof disputes.defend> =>
+      disputes.defend(p, this.#config),
     deleteDefenseDocument: (
       p: Parameters<typeof disputes.deleteDefenseDocument>[0],
     ): ReturnType<typeof disputes.deleteDefenseDocument> =>
@@ -288,15 +282,13 @@ export class AdyenClient {
     ): ReturnType<typeof recurringApi.disable> => recurringApi.disable(p, this.#config),
     disablePermit: (
       p: Parameters<typeof recurringApi.disablePermit>[0],
-    ): ReturnType<typeof recurringApi.disablePermit> =>
-      recurringApi.disablePermit(p, this.#config),
+    ): ReturnType<typeof recurringApi.disablePermit> => recurringApi.disablePermit(p, this.#config),
     listDetails: (
       p: Parameters<typeof recurringApi.listDetails>[0],
     ): ReturnType<typeof recurringApi.listDetails> => recurringApi.listDetails(p, this.#config),
     notifyShopper: (
       p: Parameters<typeof recurringApi.notifyShopper>[0],
-    ): ReturnType<typeof recurringApi.notifyShopper> =>
-      recurringApi.notifyShopper(p, this.#config),
+    ): ReturnType<typeof recurringApi.notifyShopper> => recurringApi.notifyShopper(p, this.#config),
     scheduleAccountUpdater: (
       p: Parameters<typeof recurringApi.scheduleAccountUpdater>[0],
     ): ReturnType<typeof recurringApi.scheduleAccountUpdater> =>
@@ -311,15 +303,12 @@ export class AdyenClient {
     storeDetail: (
       p: Parameters<typeof payout.storeDetail>[0],
     ): ReturnType<typeof payout.storeDetail> => payout.storeDetail(p, this.#config),
-    submit: (
-      p: Parameters<typeof payout.submit>[0],
-    ): ReturnType<typeof payout.submit> => payout.submit(p, this.#config),
-    confirm: (
-      p: Parameters<typeof payout.confirm>[0],
-    ): ReturnType<typeof payout.confirm> => payout.confirm(p, this.#config),
-    decline: (
-      p: Parameters<typeof payout.decline>[0],
-    ): ReturnType<typeof payout.decline> => payout.decline(p, this.#config),
+    submit: (p: Parameters<typeof payout.submit>[0]): ReturnType<typeof payout.submit> =>
+      payout.submit(p, this.#config),
+    confirm: (p: Parameters<typeof payout.confirm>[0]): ReturnType<typeof payout.confirm> =>
+      payout.confirm(p, this.#config),
+    decline: (p: Parameters<typeof payout.decline>[0]): ReturnType<typeof payout.decline> =>
+      payout.decline(p, this.#config),
     instantPayout: (
       p: Parameters<typeof payout.instantPayout>[0],
     ): ReturnType<typeof payout.instantPayout> => payout.instantPayout(p, this.#config),
@@ -332,38 +321,47 @@ export class AdyenClient {
       terminal.login(p, this.#config),
     logout: (p: Parameters<typeof terminal.logout>[0]): ReturnType<typeof terminal.logout> =>
       terminal.logout(p, this.#config),
-    enableService: (p: Parameters<typeof terminal.enableService>[0]): ReturnType<typeof terminal.enableService> =>
-      terminal.enableService(p, this.#config),
+    enableService: (
+      p: Parameters<typeof terminal.enableService>[0],
+    ): ReturnType<typeof terminal.enableService> => terminal.enableService(p, this.#config),
     admin: (p: Parameters<typeof terminal.admin>[0]): ReturnType<typeof terminal.admin> =>
       terminal.admin(p, this.#config),
     payment: (p: Parameters<typeof terminal.payment>[0]): ReturnType<typeof terminal.payment> =>
       terminal.payment(p, this.#config),
-    cardAcquisition: (p: Parameters<typeof terminal.cardAcquisition>[0]): ReturnType<typeof terminal.cardAcquisition> =>
-      terminal.cardAcquisition(p, this.#config),
-    storedValue: (p: Parameters<typeof terminal.storedValue>[0]): ReturnType<typeof terminal.storedValue> =>
-      terminal.storedValue(p, this.#config),
+    cardAcquisition: (
+      p: Parameters<typeof terminal.cardAcquisition>[0],
+    ): ReturnType<typeof terminal.cardAcquisition> => terminal.cardAcquisition(p, this.#config),
+    storedValue: (
+      p: Parameters<typeof terminal.storedValue>[0],
+    ): ReturnType<typeof terminal.storedValue> => terminal.storedValue(p, this.#config),
     reversal: (p: Parameters<typeof terminal.reversal>[0]): ReturnType<typeof terminal.reversal> =>
       terminal.reversal(p, this.#config),
-    reconciliation: (p: Parameters<typeof terminal.reconciliation>[0]): ReturnType<typeof terminal.reconciliation> =>
-      terminal.reconciliation(p, this.#config),
-    getTotals: (p: Parameters<typeof terminal.getTotals>[0]): ReturnType<typeof terminal.getTotals> =>
-      terminal.getTotals(p, this.#config),
-    balanceInquiry: (p: Parameters<typeof terminal.balanceInquiry>[0]): ReturnType<typeof terminal.balanceInquiry> =>
-      terminal.balanceInquiry(p, this.#config),
-    transactionStatus: (p: Parameters<typeof terminal.transactionStatus>[0]): ReturnType<typeof terminal.transactionStatus> =>
-      terminal.transactionStatus(p, this.#config),
+    reconciliation: (
+      p: Parameters<typeof terminal.reconciliation>[0],
+    ): ReturnType<typeof terminal.reconciliation> => terminal.reconciliation(p, this.#config),
+    getTotals: (
+      p: Parameters<typeof terminal.getTotals>[0],
+    ): ReturnType<typeof terminal.getTotals> => terminal.getTotals(p, this.#config),
+    balanceInquiry: (
+      p: Parameters<typeof terminal.balanceInquiry>[0],
+    ): ReturnType<typeof terminal.balanceInquiry> => terminal.balanceInquiry(p, this.#config),
+    transactionStatus: (
+      p: Parameters<typeof terminal.transactionStatus>[0],
+    ): ReturnType<typeof terminal.transactionStatus> => terminal.transactionStatus(p, this.#config),
     abort: (p: Parameters<typeof terminal.abort>[0]): ReturnType<typeof terminal.abort> =>
       terminal.abort(p, this.#config),
-    diagnosis: (p: Parameters<typeof terminal.diagnosis>[0]): ReturnType<typeof terminal.diagnosis> =>
-      terminal.diagnosis(p, this.#config),
+    diagnosis: (
+      p: Parameters<typeof terminal.diagnosis>[0],
+    ): ReturnType<typeof terminal.diagnosis> => terminal.diagnosis(p, this.#config),
     display: (p: Parameters<typeof terminal.display>[0]): ReturnType<typeof terminal.display> =>
       terminal.display(p, this.#config),
     input: (p: Parameters<typeof terminal.input>[0]): ReturnType<typeof terminal.input> =>
       terminal.input(p, this.#config),
     print: (p: Parameters<typeof terminal.print>[0]): ReturnType<typeof terminal.print> =>
       terminal.print(p, this.#config),
-    cardReaderApdu: (p: Parameters<typeof terminal.cardReaderApdu>[0]): ReturnType<typeof terminal.cardReaderApdu> =>
-      terminal.cardReaderApdu(p, this.#config),
+    cardReaderApdu: (
+      p: Parameters<typeof terminal.cardReaderApdu>[0],
+    ): ReturnType<typeof terminal.cardReaderApdu> => terminal.cardReaderApdu(p, this.#config),
   };
 
   readonly cloudDevice = {
@@ -372,8 +370,7 @@ export class AdyenClient {
     ): ReturnType<typeof cloudDevice.sendMessage> => cloudDevice.sendMessage(params, this.#config),
     getTerminals: (
       query: Parameters<typeof cloudDevice.getTerminals>[0],
-    ): ReturnType<typeof cloudDevice.getTerminals> =>
-      cloudDevice.getTerminals(query, this.#config),
+    ): ReturnType<typeof cloudDevice.getTerminals> => cloudDevice.getTerminals(query, this.#config),
   };
 
   readonly softpos = {
@@ -394,19 +391,11 @@ export class AdyenClient {
       p: Parameters<typeof paymentsApp.createBoardingTokenStore>[2],
     ): ReturnType<typeof paymentsApp.createBoardingTokenStore> =>
       paymentsApp.createBoardingTokenStore(merchantId, storeId, p, this.#config),
-    listMerchant: (
-      merchantId: string,
-    ): ReturnType<typeof paymentsApp.listMerchant> =>
+    listMerchant: (merchantId: string): ReturnType<typeof paymentsApp.listMerchant> =>
       paymentsApp.listMerchant(merchantId, this.#config),
-    listStore: (
-      merchantId: string,
-      storeId: string,
-    ): ReturnType<typeof paymentsApp.listStore> =>
+    listStore: (merchantId: string, storeId: string): ReturnType<typeof paymentsApp.listStore> =>
       paymentsApp.listStore(merchantId, storeId, this.#config),
-    revoke: (
-      merchantId: string,
-      installationId: string,
-    ): ReturnType<typeof paymentsApp.revoke> =>
+    revoke: (merchantId: string, installationId: string): ReturnType<typeof paymentsApp.revoke> =>
       paymentsApp.revoke(merchantId, installationId, this.#config),
   };
 
@@ -417,15 +406,13 @@ export class AdyenClient {
   };
 
   readonly postfm = {
-    assign: (
-      p: Parameters<typeof postfm.assign>[0],
-    ): ReturnType<typeof postfm.assign> => postfm.assign(p, this.#config),
+    assign: (p: Parameters<typeof postfm.assign>[0]): ReturnType<typeof postfm.assign> =>
+      postfm.assign(p, this.#config),
     findTerminal: (
       p: Parameters<typeof postfm.findTerminal>[0],
     ): ReturnType<typeof postfm.findTerminal> => postfm.findTerminal(p, this.#config),
-    getStores: (
-      p: Parameters<typeof postfm.getStores>[0],
-    ): ReturnType<typeof postfm.getStores> => postfm.getStores(p, this.#config),
+    getStores: (p: Parameters<typeof postfm.getStores>[0]): ReturnType<typeof postfm.getStores> =>
+      postfm.getStores(p, this.#config),
     getTerminal: (
       p: Parameters<typeof postfm.getTerminal>[0],
     ): ReturnType<typeof postfm.getTerminal> => postfm.getTerminal(p, this.#config),
@@ -470,8 +457,7 @@ export class AdyenClient {
   readonly sessionAuth = {
     createSession: (
       p: Parameters<typeof sessionAuth.createSession>[0],
-    ): ReturnType<typeof sessionAuth.createSession> =>
-      sessionAuth.createSession(p, this.#config),
+    ): ReturnType<typeof sessionAuth.createSession> => sessionAuth.createSession(p, this.#config),
   };
 
   readonly transfers = transfers;

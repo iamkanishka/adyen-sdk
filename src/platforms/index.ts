@@ -78,24 +78,36 @@ export const legalEntity = {
   ): Promise<Result<LegalEntity>> {
     return patch(`${urls.legalEntity(config)}/legalEntities/${id}`, params, { config });
   },
-  getBusinessLines(id: string, config: AdyenConfig): Promise<Result<{ businessLines?: readonly BusinessLine[] }>> {
+  getBusinessLines(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ businessLines?: readonly BusinessLine[] }>> {
     return get(`${urls.legalEntity(config)}/legalEntities/${id}/businessLines`, { config });
   },
-  checkVerificationErrors(id: string, config: AdyenConfig): Promise<Result<CheckVerificationErrorsResponse>> {
+  checkVerificationErrors(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<CheckVerificationErrorsResponse>> {
     return post(
       `${urls.legalEntity(config)}/legalEntities/${id}/checkVerificationErrors`,
       {},
       { config },
     );
   },
-  confirmDataReview(id: string, config: AdyenConfig): Promise<Result<{ dataReviewConfirmedAt?: string }>> {
+  confirmDataReview(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ dataReviewConfirmedAt?: string }>> {
     return post(
       `${urls.legalEntity(config)}/legalEntities/${id}/confirmDataReview`,
       {},
       { config },
     );
   },
-  requestPeriodicReview(id: string, config: AdyenConfig): Promise<Result<{ reviewReference?: string }>> {
+  requestPeriodicReview(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ reviewReference?: string }>> {
     return post(
       `${urls.legalEntity(config)}/legalEntities/${id}/requestPeriodicReview`,
       {},
@@ -146,7 +158,10 @@ export const legalEntity = {
   },
 
   // Documents
-  uploadDocument(params: UploadDocumentRequest, config: AdyenConfig): Promise<Result<LegalEntityDocument>> {
+  uploadDocument(
+    params: UploadDocumentRequest,
+    config: AdyenConfig,
+  ): Promise<Result<LegalEntityDocument>> {
     return post(`${urls.legalEntity(config)}/documents`, params, { config });
   },
   getDocument(id: string, config: AdyenConfig): Promise<Result<LegalEntityDocument>> {
@@ -185,7 +200,10 @@ export const legalEntity = {
       { config },
     );
   },
-  getToSAcceptanceInfo(id: string, config: AdyenConfig): Promise<Result<{ termsOfServiceAcceptanceInfos?: readonly TermsOfServiceAcceptanceInfo[] }>> {
+  getToSAcceptanceInfo(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ termsOfServiceAcceptanceInfos?: readonly TermsOfServiceAcceptanceInfo[] }>> {
     return get(`${urls.legalEntity(config)}/legalEntities/${id}/termsOfServiceAcceptanceInfos`, {
       config,
     });
@@ -219,7 +237,10 @@ export const balancePlatform = {
       query,
     });
   },
-  listPlatformTransactionRules(id: string, config: AdyenConfig): Promise<Result<{ transactionRules?: readonly TransactionRule[] }>> {
+  listPlatformTransactionRules(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ transactionRules?: readonly TransactionRule[] }>> {
     return get(`${urls.balancePlatform(config)}/balancePlatforms/${id}/transactionRules`, {
       config,
     });
@@ -242,7 +263,10 @@ export const balancePlatform = {
   ): Promise<Result<AccountHolder>> {
     return patch(`${urls.balancePlatform(config)}/accountHolders/${id}`, params, { config });
   },
-  listBalanceAccounts(holderId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<BalanceAccount>>> {
+  listBalanceAccounts(
+    holderId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<BalanceAccount>>> {
     return get(`${urls.balancePlatform(config)}/accountHolders/${holderId}/balanceAccounts`, {
       config,
     });
@@ -293,7 +317,10 @@ export const balancePlatform = {
   ): Promise<Result<BalanceAccount>> {
     return patch(`${urls.balancePlatform(config)}/balanceAccounts/${id}`, params, { config });
   },
-  listPaymentInstruments(accountId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<PaymentInstrument>>> {
+  listPaymentInstruments(
+    accountId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<PaymentInstrument>>> {
     return get(`${urls.balancePlatform(config)}/balanceAccounts/${accountId}/paymentInstruments`, {
       config,
     });
@@ -355,7 +382,10 @@ export const balancePlatform = {
       { config },
     );
   },
-  listBalanceWebhookSettings(accountId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<BalanceWebhookSetting>>> {
+  listBalanceWebhookSettings(
+    accountId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<BalanceWebhookSetting>>> {
     return get(`${urls.balancePlatform(config)}/balanceAccounts/${accountId}/balanceWebhooks`, {
       config,
     });
@@ -418,10 +448,16 @@ export const balancePlatform = {
       config,
     });
   },
-  getPaymentInstrumentReveal(id: string, config: AdyenConfig): Promise<Result<{ pan?: string; cvv?: string }>> {
+  getPaymentInstrumentReveal(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ pan?: string; cvv?: string }>> {
     return get(`${urls.balancePlatform(config)}/paymentInstruments/${id}/reveal`, { config });
   },
-  listNetworkTokens(id: string, config: AdyenConfig): Promise<Result<PaginatedResponse<NetworkToken>>> {
+  listNetworkTokens(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<NetworkToken>>> {
     return get(`${urls.balancePlatform(config)}/paymentInstruments/${id}/networkTokens`, {
       config,
     });
@@ -483,7 +519,10 @@ export const balancePlatform = {
 
 export const sessionAuth = {
   /** Create a short-lived session token for client SDK auth. */
-  createSession(params: SessionAuthRequest, config: AdyenConfig): Promise<Result<SessionAuthResponse>> {
+  createSession(
+    params: SessionAuthRequest,
+    config: AdyenConfig,
+  ): Promise<Result<SessionAuthResponse>> {
     return post(`${urls.sessionAuth(config)}/sessions`, params, { config });
   },
 };
@@ -494,10 +533,16 @@ export const transfers = {
   create(params: CreateTransferRequest, config: AdyenConfig): Promise<Result<Transfer>> {
     return post(`${urls.transfers(config)}/transfers`, params, { config });
   },
-  approve(params: { transferIds?: readonly string[] }, config: AdyenConfig): Promise<Result<{ data?: readonly Transfer[] }>> {
+  approve(
+    params: { transferIds?: readonly string[] },
+    config: AdyenConfig,
+  ): Promise<Result<{ data?: readonly Transfer[] }>> {
     return post(`${urls.transfers(config)}/transfers/approve`, params, { config });
   },
-  cancel(params: { transferIds?: readonly string[] }, config: AdyenConfig): Promise<Result<{ data?: readonly Transfer[] }>> {
+  cancel(
+    params: { transferIds?: readonly string[] },
+    config: AdyenConfig,
+  ): Promise<Result<{ data?: readonly Transfer[] }>> {
     return post(`${urls.transfers(config)}/transfers/cancel`, params, { config });
   },
   returnTransfer(
@@ -525,7 +570,10 @@ export const transfers = {
   getTransaction(id: string, config: AdyenConfig): Promise<Result<Transfer>> {
     return get(`${urls.transfers(config)}/transactions/${id}`, { config });
   },
-  requestGrant(params: RequestCapitalGrantRequest, config: AdyenConfig): Promise<Result<CapitalGrant>> {
+  requestGrant(
+    params: RequestCapitalGrantRequest,
+    config: AdyenConfig,
+  ): Promise<Result<CapitalGrant>> {
     return post(`${urls.transfers(config)}/grants`, params, { config });
   },
   getCapitalAccount(config: AdyenConfig): Promise<Result<PaginatedResponse<CapitalGrant>>> {
@@ -555,7 +603,10 @@ export const raiseDisputes = {
   ): Promise<Result<DisputeRecord>> {
     return patch(`${urls.transfers(config)}/disputes/${disputeId}`, params, { config });
   },
-  listAttachments(disputeId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<DisputeAttachment>>> {
+  listAttachments(
+    disputeId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<DisputeAttachment>>> {
     return get(`${urls.transfers(config)}/disputes/${disputeId}/attachments`, { config });
   },
   addAttachment(
@@ -611,7 +662,10 @@ export const capital = {
   getGrantOffer(id: string, config: AdyenConfig): Promise<Result<GrantOffer>> {
     return get(`${urls.capital(config)}/grantOffers/${id}`, { config });
   },
-  requestGrant(params: RequestCapitalGrantRequest, config: AdyenConfig): Promise<Result<CapitalGrant>> {
+  requestGrant(
+    params: RequestCapitalGrantRequest,
+    config: AdyenConfig,
+  ): Promise<Result<CapitalGrant>> {
     return post(`${urls.capital(config)}/grants`, params, { config });
   },
   listGrants(config: AdyenConfig): Promise<Result<PaginatedResponse<CapitalGrant>>> {
@@ -620,7 +674,10 @@ export const capital = {
   getGrant(grantId: string, config: AdyenConfig): Promise<Result<CapitalGrant>> {
     return get(`${urls.capital(config)}/grants/${grantId}`, { config });
   },
-  listDisbursements(grantId: string, config: AdyenConfig): Promise<Result<PaginatedResponse<CapitalDisbursement>>> {
+  listDisbursements(
+    grantId: string,
+    config: AdyenConfig,
+  ): Promise<Result<PaginatedResponse<CapitalDisbursement>>> {
     return get(`${urls.capital(config)}/grants/${grantId}/disbursements`, { config });
   },
   getDisbursement(
@@ -644,7 +701,10 @@ export const capital = {
       { config },
     );
   },
-  getGrantAccount(id: string, config: AdyenConfig): Promise<Result<{ id?: string; balances?: readonly BalanceControlBalance[] }>> {
+  getGrantAccount(
+    id: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ id?: string; balances?: readonly BalanceControlBalance[] }>> {
     return get(`${urls.capital(config)}/grantAccounts/${id}`, { config });
   },
 };
@@ -658,7 +718,16 @@ export const openBanking = {
   ): Promise<Result<ConsentResponse>> {
     return post(`${urls.openBanking(config)}/accountVerification/routes`, params, { config });
   },
-  getVerificationReport(code: string, config: AdyenConfig): Promise<Result<{ reportCode?: string; status?: string; transactions?: readonly Record<string, string>[] }>> {
+  getVerificationReport(
+    code: string,
+    config: AdyenConfig,
+  ): Promise<
+    Result<{
+      reportCode?: string;
+      status?: string;
+      transactions?: readonly Record<string, string>[];
+    }>
+  > {
     return get(`${urls.openBanking(config)}/accountVerification/reports/${code}`, { config });
   },
 };

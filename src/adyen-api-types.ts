@@ -92,10 +92,7 @@ export interface Split {
 
 export type AdditionalData = Readonly<Record<string, string>>;
 
-export type RecurringProcessingModel =
-  | "CardOnFile"
-  | "Subscription"
-  | "UnscheduledCardOnFile";
+export type RecurringProcessingModel = "CardOnFile" | "Subscription" | "UnscheduledCardOnFile";
 
 export type ShopperInteraction = "Ecommerce" | "ContAuth" | "Moto" | "POS";
 
@@ -250,10 +247,22 @@ export interface CreatePaymentRequest {
   readonly applicationInfo?: {
     readonly adyenLibrary?: { readonly name: string; readonly version: string };
     readonly adyenPaymentSource?: { readonly name: string; readonly version: string };
-    readonly externalPlatform?: { readonly name: string; readonly version: string; readonly integrator?: string };
+    readonly externalPlatform?: {
+      readonly name: string;
+      readonly version: string;
+      readonly integrator?: string;
+    };
     readonly merchantApplication?: { readonly name: string; readonly version: string };
-    readonly merchantDevice?: { readonly os?: string; readonly osVersion?: string; readonly identifier?: string };
-    readonly shopperInteractionDevice?: { readonly locale?: string; readonly os?: string; readonly osVersion?: string };
+    readonly merchantDevice?: {
+      readonly os?: string;
+      readonly osVersion?: string;
+      readonly identifier?: string;
+    };
+    readonly shopperInteractionDevice?: {
+      readonly locale?: string;
+      readonly os?: string;
+      readonly osVersion?: string;
+    };
   };
   readonly [key: string]: unknown;
 }
@@ -316,7 +325,11 @@ export interface PaymentResponse {
   readonly amount?: Amount;
   readonly details?: readonly { readonly key: string; readonly type: string }[];
   readonly paymentData?: string;
-  readonly redirect?: { readonly data?: Record<string, string>; readonly method?: string; readonly url?: string };
+  readonly redirect?: {
+    readonly data?: Record<string, string>;
+    readonly method?: string;
+    readonly url?: string;
+  };
   readonly threeDS2Result?: Record<string, unknown>;
   readonly [key: string]: unknown;
 }
@@ -360,7 +373,11 @@ export interface PaymentMethodDetails {
   readonly type: string;
   readonly brands?: readonly string[];
   readonly fundingSource?: string;
-  readonly details?: readonly { readonly key: string; readonly type: string; readonly optional?: boolean }[];
+  readonly details?: readonly {
+    readonly key: string;
+    readonly type: string;
+    readonly optional?: boolean;
+  }[];
   readonly issuers?: readonly { readonly id: string; readonly name: string }[];
   readonly configuration?: Record<string, string>;
 }
@@ -399,7 +416,12 @@ export interface ModificationRequest {
   readonly splits?: readonly Split[];
   readonly additionalData?: AdditionalData;
   readonly applicationInfo?: Record<string, unknown>;
-  readonly industryUsage?: "UnscheduledCardOnFile" | "Subscription" | "DelayedCharge" | "InstallmentPayment" | "NoShow";
+  readonly industryUsage?:
+    | "UnscheduledCardOnFile"
+    | "Subscription"
+    | "DelayedCharge"
+    | "InstallmentPayment"
+    | "NoShow";
   readonly [key: string]: unknown;
 }
 
@@ -1243,7 +1265,13 @@ export interface ScheduleTerminalActionResponse {
 }
 
 export interface TerminalOrder {
-  readonly billingEntity?: { readonly address?: Record<string, string>; readonly email?: string; readonly id?: string; readonly name?: string; readonly taxId?: string };
+  readonly billingEntity?: {
+    readonly address?: Record<string, string>;
+    readonly email?: string;
+    readonly id?: string;
+    readonly name?: string;
+    readonly taxId?: string;
+  };
   readonly customerOrderReference?: string;
   readonly id?: string;
   readonly items?: readonly {
@@ -1446,7 +1474,10 @@ export interface CreateAccountHolderRequest {
   readonly legalEntityId: string;
   readonly reference?: string;
   readonly timeZone?: string;
-  readonly capabilities?: Record<string, { readonly requested: boolean; readonly requestedLevel?: string }>;
+  readonly capabilities?: Record<
+    string,
+    { readonly requested: boolean; readonly requestedLevel?: string }
+  >;
   readonly contactDetails?: AccountHolder["contactDetails"];
 }
 
@@ -1474,7 +1505,10 @@ export interface CreateBalanceAccountRequest {
   readonly description?: string;
   readonly reference?: string;
   readonly timeZone?: string;
-  readonly platformPaymentConfiguration?: { readonly salesDayClosingTime?: string; readonly settlementDelayDays?: number };
+  readonly platformPaymentConfiguration?: {
+    readonly salesDayClosingTime?: string;
+    readonly settlementDelayDays?: number;
+  };
 }
 
 export interface PaymentInstrument {
@@ -1630,7 +1664,10 @@ export interface GrantOffer {
   readonly repayment?: {
     readonly basisPoints?: number;
     readonly repaymentPeriod?: { readonly months?: number };
-    readonly term?: { readonly estimatedRepaymentPeriod?: number; readonly maximumRepaymentPeriod?: number };
+    readonly term?: {
+      readonly estimatedRepaymentPeriod?: number;
+      readonly maximumRepaymentPeriod?: number;
+    };
     readonly threshold?: Amount;
   };
   readonly status?: string;
@@ -1648,17 +1685,29 @@ export interface Transfer {
   readonly counterparty?: {
     readonly balanceAccountId?: string;
     readonly bankAccount?: {
-      readonly accountHolder?: { readonly address?: Address; readonly fullName?: string; readonly taxId?: string };
+      readonly accountHolder?: {
+        readonly address?: Address;
+        readonly fullName?: string;
+        readonly taxId?: string;
+      };
       readonly accountIdentification?: Record<string, string>;
     };
     readonly card?: { readonly number?: string };
-    readonly merchant?: { readonly merchantId?: string; readonly mcc?: string; readonly name?: string };
+    readonly merchant?: {
+      readonly merchantId?: string;
+      readonly mcc?: string;
+      readonly name?: string;
+    };
     readonly transferInstrumentId?: string;
   };
   readonly createdAt?: string;
   readonly description?: string;
   readonly direction?: "incoming" | "outgoing";
-  readonly events?: readonly { readonly amount?: Amount; readonly createdAt?: string; readonly status?: string }[];
+  readonly events?: readonly {
+    readonly amount?: Amount;
+    readonly createdAt?: string;
+    readonly status?: string;
+  }[];
   readonly reference?: string;
   readonly referenceForBeneficiary?: string;
   readonly sequenceNumber?: number;
@@ -1732,7 +1781,11 @@ export interface LegalEntity {
     readonly nationalities?: readonly string[];
     readonly phone?: { readonly number?: string; readonly type?: string };
     readonly residentialAddress?: Address;
-    readonly taxInformation?: readonly { readonly country?: string; readonly number?: string; readonly type?: string }[];
+    readonly taxInformation?: readonly {
+      readonly country?: string;
+      readonly number?: string;
+      readonly type?: string;
+    }[];
   };
   readonly organization?: {
     readonly dateOfIncorporation?: string;
@@ -1749,7 +1802,11 @@ export interface LegalEntity {
       readonly stockNumber?: string;
       readonly tickerSymbol?: string;
     };
-    readonly taxInformation?: readonly { readonly country?: string; readonly number?: string; readonly type?: string }[];
+    readonly taxInformation?: readonly {
+      readonly country?: string;
+      readonly number?: string;
+      readonly type?: string;
+    }[];
     readonly taxReportingClassification?: {
       readonly businessType?: string;
       readonly mainSourceOfIncome?: string;
@@ -1768,20 +1825,37 @@ export interface LegalEntity {
     readonly principalPlaceOfBusiness?: Address;
     readonly registeredAddress?: Address;
     readonly registrationNumber?: string;
-    readonly taxInformation?: readonly { readonly country?: string; readonly number?: string; readonly type?: string }[];
+    readonly taxInformation?: readonly {
+      readonly country?: string;
+      readonly number?: string;
+      readonly type?: string;
+    }[];
     readonly vatAbsenceReason?: string;
     readonly vatNumber?: string;
     readonly webData?: readonly { readonly webAddress?: string }[];
   };
-  readonly type?: "individual" | "organization" | "soleProprietorship" | "trust" | "unincorporatedPartnership";
-  readonly verificationDeadlines?: readonly { readonly capabilities?: readonly string[]; readonly expiresAt?: string }[];
+  readonly type?:
+    | "individual"
+    | "organization"
+    | "soleProprietorship"
+    | "trust"
+    | "unincorporatedPartnership";
+  readonly verificationDeadlines?: readonly {
+    readonly capabilities?: readonly string[];
+    readonly expiresAt?: string;
+  }[];
   readonly problems?: readonly Record<string, unknown>[];
   readonly reference?: string;
   readonly transferInstruments?: readonly { readonly id: string }[];
 }
 
 export interface CreateLegalEntityRequest {
-  readonly type: "individual" | "organization" | "soleProprietorship" | "trust" | "unincorporatedPartnership";
+  readonly type:
+    | "individual"
+    | "organization"
+    | "soleProprietorship"
+    | "trust"
+    | "unincorporatedPartnership";
   readonly individual?: LegalEntity["individual"];
   readonly organization?: LegalEntity["organization"];
   readonly soleProprietorship?: LegalEntity["soleProprietorship"];
@@ -1798,9 +1872,20 @@ export interface VerificationError {
 }
 
 export interface CheckVerificationErrorsResponse {
-  readonly capabilities?: Record<string, { readonly problems?: readonly { readonly entity?: Record<string, string>; readonly verificationErrors?: readonly VerificationError[] }[] }>;
+  readonly capabilities?: Record<
+    string,
+    {
+      readonly problems?: readonly {
+        readonly entity?: Record<string, string>;
+        readonly verificationErrors?: readonly VerificationError[];
+      }[];
+    }
+  >;
   readonly entityId?: string;
-  readonly problems?: readonly { readonly entity?: Record<string, string>; readonly verificationErrors?: readonly VerificationError[] }[];
+  readonly problems?: readonly {
+    readonly entity?: Record<string, string>;
+    readonly verificationErrors?: readonly VerificationError[];
+  }[];
 }
 
 export interface TransferInstrument {
@@ -1808,7 +1893,11 @@ export interface TransferInstrument {
   readonly legalEntityId: string;
   readonly type: "bankAccount" | "recurringDetail";
   readonly bankAccount?: {
-    readonly accountHolder?: { readonly address?: Address; readonly fullName?: string; readonly taxId?: string };
+    readonly accountHolder?: {
+      readonly address?: Address;
+      readonly fullName?: string;
+      readonly taxId?: string;
+    };
     readonly accountIdentification?: Record<string, string>;
     readonly bankAccountNumber?: string;
     readonly bankCity?: string;
@@ -1863,7 +1952,12 @@ export interface CreateBusinessLineRequest {
 
 export interface LegalEntityDocument {
   readonly id: string;
-  readonly attachment?: { readonly content?: string; readonly contentType?: string; readonly filename?: string; readonly pageNumber?: number };
+  readonly attachment?: {
+    readonly content?: string;
+    readonly contentType?: string;
+    readonly filename?: string;
+    readonly pageNumber?: number;
+  };
   readonly attachments?: readonly LegalEntityDocument["attachment"][];
   readonly expiryDate?: string;
   readonly fileName?: string;

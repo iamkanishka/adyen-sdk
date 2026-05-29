@@ -478,7 +478,14 @@ describe("client.balancePlatform", () => {
       http.delete(`${BCL_BASE}/bcl/v2/transactionRules/TR_1`, () => HttpResponse.json({})),
     );
     const createResult = await client.balancePlatform.createTransactionRule(
-      { type: "velocity", reference: "rule-1", description: "Test rule", entityKey: { entityReference: "BA_1", entityType: "balanceAccount" }, interval: { type: "daily" }, outcomeType: "hardBlock" },
+      {
+        type: "velocity",
+        reference: "rule-1",
+        description: "Test rule",
+        entityKey: { entityReference: "BA_1", entityType: "balanceAccount" },
+        interval: { type: "daily" },
+        outcomeType: "hardBlock",
+      },
       client.config,
     );
     expect(createResult.ok).toBe(true);
@@ -498,7 +505,11 @@ describe("client.transfers", () => {
       ),
     );
     const result = await client.transfers.create(
-      { amount: { currency: "EUR", value: 5000 }, category: "internal", counterparty: { balanceAccountId: "BA_2" } },
+      {
+        amount: { currency: "EUR", value: 5000 },
+        category: "internal",
+        counterparty: { balanceAccountId: "BA_2" },
+      },
       client.config,
     );
     expect(result.ok).toBe(true);
@@ -544,7 +555,10 @@ describe("client.capital", () => {
         HttpResponse.json({ id: "GRANT_1", status: "Pending" }),
       ),
     );
-    const result = await client.capital.requestGrant({ accountHolderId: "AH_1", grantOfferReference: "OFFER_1" }, client.config);
+    const result = await client.capital.requestGrant(
+      { accountHolderId: "AH_1", grantOfferReference: "OFFER_1" },
+      client.config,
+    );
     expect(result.ok).toBe(true);
   });
 });
@@ -575,7 +589,10 @@ describe("client.legalEntity", () => {
 
   it("uploadDocument() POSTs to /lem/v4/documents", async () => {
     server.use(http.post(`${KYC_BASE}/lem/v4/documents`, () => HttpResponse.json({ id: "DOC_1" })));
-    const result = await client.legalEntity.uploadDocument({ type: "PASSPORT", owner: { id: "LE_1", type: "legalEntity" } }, client.config);
+    const result = await client.legalEntity.uploadDocument(
+      { type: "PASSPORT", owner: { id: "LE_1", type: "legalEntity" } },
+      client.config,
+    );
     expect(result.ok).toBe(true);
   });
 });
@@ -629,19 +646,23 @@ describe("client.raiseDisputes", () => {
 describe("client.cloudDevice", () => {
   it("sendMessage() POSTs to terminal cloud /message endpoint", async () => {
     server.use(
-      http.post(`${TERMINAL_BASE}/v1/message`, () =>
-        HttpResponse.json({ SaleToPOIResponse: {} }),
-      ),
+      http.post(`${TERMINAL_BASE}/v1/message`, () => HttpResponse.json({ SaleToPOIResponse: {} })),
     );
-    const result = await client.cloudDevice.sendMessage({ SaleToPOIRequest: { MessageHeader: { MessageClass: "Service", MessageCategory: "Payment", MessageType: "Request" } } });
+    const result = await client.cloudDevice.sendMessage({
+      SaleToPOIRequest: {
+        MessageHeader: {
+          MessageClass: "Service",
+          MessageCategory: "Payment",
+          MessageType: "Request",
+        },
+      },
+    });
     expect(result.ok).toBe(true);
   });
 
   it("getTerminals() GETs terminal cloud terminals endpoint", async () => {
     server.use(
-      http.get(`${TERMINAL_BASE}/v1/terminals`, () =>
-        HttpResponse.json({ terminals: ["TERM_1"] }),
-      ),
+      http.get(`${TERMINAL_BASE}/v1/terminals`, () => HttpResponse.json({ terminals: ["TERM_1"] })),
     );
     const result = await client.cloudDevice.getTerminals({});
     expect(result.ok).toBe(true);
@@ -695,7 +716,13 @@ describe("client.classicPayments", () => {
       ),
     );
     const result = await client.classicPayments.authorise(
-      { merchantAccount: "M", amount: { currency: "EUR", value: 1000 }, reference: "ref-1", returnUrl: "https://example.com", paymentMethod: { type: "scheme" } },
+      {
+        merchantAccount: "M",
+        amount: { currency: "EUR", value: 1000 },
+        reference: "ref-1",
+        returnUrl: "https://example.com",
+        paymentMethod: { type: "scheme" },
+      },
       client.config,
     );
     expect(result.ok).toBe(true);
@@ -710,7 +737,10 @@ describe("client.classicPayments", () => {
         HttpResponse.json({ pspReference: "CAP_PSP", response: "[capture-received]" }),
       ),
     );
-    const result = await client.classicPayments.capture({ merchantAccount: "M", originalReference: "PSP_1" }, client.config);
+    const result = await client.classicPayments.capture(
+      { merchantAccount: "M", originalReference: "PSP_1" },
+      client.config,
+    );
     expect(result.ok).toBe(true);
   });
 });

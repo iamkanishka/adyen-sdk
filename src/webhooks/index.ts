@@ -1,11 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-import type {
-  NotificationItem,
-  WebhookPayload,
-  WebhookEventCode,
-} from "../adyen-api-types.js";
+import type { NotificationItem, WebhookPayload, WebhookEventCode } from "../adyen-api-types.js";
 import { AdyenError } from "../types.js";
 
 // Re-export for consumers of this module

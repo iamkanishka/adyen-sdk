@@ -146,22 +146,13 @@ export const payout = {
   ): Promise<Result<StorePayoutDetailResponse>> {
     return post(`${urls.payout(config)}/storeDetail`, params, { config });
   },
-  submit(
-    params: SubmitPayoutRequest,
-    config: AdyenConfig,
-  ): Promise<Result<PayoutResponse>> {
+  submit(params: SubmitPayoutRequest, config: AdyenConfig): Promise<Result<PayoutResponse>> {
     return post(`${urls.payout(config)}/submitThirdParty`, params, { config });
   },
-  confirm(
-    params: ReviewPayoutRequest,
-    config: AdyenConfig,
-  ): Promise<Result<ReviewPayoutResponse>> {
+  confirm(params: ReviewPayoutRequest, config: AdyenConfig): Promise<Result<ReviewPayoutResponse>> {
     return post(`${urls.payout(config)}/confirmThirdParty`, params, { config });
   },
-  decline(
-    params: ReviewPayoutRequest,
-    config: AdyenConfig,
-  ): Promise<Result<ReviewPayoutResponse>> {
+  decline(params: ReviewPayoutRequest, config: AdyenConfig): Promise<Result<ReviewPayoutResponse>> {
     return post(`${urls.payout(config)}/declineThirdParty`, params, { config });
   },
   instantPayout(
@@ -183,42 +174,78 @@ function terminalRequest(
 }
 
 export const terminal = {
-  login: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("login", params, config),
-  logout: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("logout", params, config),
-  enableService: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("enableservice", params, config),
-  admin: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("admin", params, config),
-  payment: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("payment", params, config),
-  cardAcquisition: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("cardacquisition", params, config),
-  storedValue: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("storedvalue", params, config),
-  reversal: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("reversal", params, config),
-  reconciliation: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("reconciliation", params, config),
-  getTotals: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("gettotals", params, config),
-  balanceInquiry: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("balanceinquiry", params, config),
-  transactionStatus: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("transactionstatus", params, config),
-  abort: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("abort", params, config),
-  diagnosis: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("diagnosis", params, config),
-  display: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("display", params, config),
-  input: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("input", params, config),
-  print: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("print", params, config),
-  cardReaderApdu: (params: NexoSaleToPOIRequest, config: AdyenConfig): Promise<Result<NexoSaleToPOIResponse>> =>
-    terminalRequest("cardreaderapdu", params, config),
+  login: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("login", params, config),
+  logout: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("logout", params, config),
+  enableService: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("enableservice", params, config),
+  admin: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("admin", params, config),
+  payment: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("payment", params, config),
+  cardAcquisition: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("cardacquisition", params, config),
+  storedValue: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("storedvalue", params, config),
+  reversal: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("reversal", params, config),
+  reconciliation: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("reconciliation", params, config),
+  getTotals: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("gettotals", params, config),
+  balanceInquiry: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("balanceinquiry", params, config),
+  transactionStatus: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("transactionstatus", params, config),
+  abort: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("abort", params, config),
+  diagnosis: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("diagnosis", params, config),
+  display: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("display", params, config),
+  input: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("input", params, config),
+  print: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("print", params, config),
+  cardReaderApdu: (
+    params: NexoSaleToPOIRequest,
+    config: AdyenConfig,
+  ): Promise<Result<NexoSaleToPOIResponse>> => terminalRequest("cardreaderapdu", params, config),
 };
 
 // ─── Cloud Device ─────────────────────────────────────────────────────────────
@@ -287,20 +314,23 @@ export const paymentsApp = {
       { config },
     );
   },
-  listMerchant(merchantId: string, config: AdyenConfig): Promise<Result<{ data?: readonly PaymentsAppInstallation[] }>> {
+  listMerchant(
+    merchantId: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ data?: readonly PaymentsAppInstallation[] }>> {
     return get(`${urls.management(config)}/merchants/${merchantId}/paymentsApps`, { config });
   },
-  listStore(merchantId: string, storeId: string, config: AdyenConfig): Promise<Result<{ data?: readonly PaymentsAppInstallation[] }>> {
+  listStore(
+    merchantId: string,
+    storeId: string,
+    config: AdyenConfig,
+  ): Promise<Result<{ data?: readonly PaymentsAppInstallation[] }>> {
     return get(
       `${urls.management(config)}/merchants/${merchantId}/stores/${storeId}/paymentsApps`,
       { config },
     );
   },
-  revoke(
-    merchantId: string,
-    installationId: string,
-    config: AdyenConfig,
-  ): Promise<Result<null>> {
+  revoke(merchantId: string, installationId: string, config: AdyenConfig): Promise<Result<null>> {
     return post(
       `${urls.management(config)}/merchants/${merchantId}/paymentsApps/${installationId}/revoke`,
       {},
@@ -341,10 +371,7 @@ export const postfm = {
   ): Promise<Result<{ assignedTerminals?: readonly string[] }>> {
     return post(`${urls.postfm(config)}/assignTerminals`, params, { config });
   },
-  findTerminal(
-    params: { terminal: string },
-    config: AdyenConfig,
-  ): Promise<Result<PostFMTerminal>> {
+  findTerminal(params: { terminal: string }, config: AdyenConfig): Promise<Result<PostFMTerminal>> {
     return post(`${urls.postfm(config)}/findTerminal`, params, { config });
   },
   getStores(
@@ -353,10 +380,7 @@ export const postfm = {
   ): Promise<Result<{ stores?: readonly string[] }>> {
     return post(`${urls.postfm(config)}/getStoresUnderAccount`, params, { config });
   },
-  getTerminal(
-    params: { terminal: string },
-    config: AdyenConfig,
-  ): Promise<Result<PostFMTerminal>> {
+  getTerminal(params: { terminal: string }, config: AdyenConfig): Promise<Result<PostFMTerminal>> {
     return post(`${urls.postfm(config)}/getTerminalDetails`, params, { config });
   },
   listTerminals(
@@ -376,7 +400,10 @@ export const classicPayments = {
   authorise3d(params: CreatePaymentRequest, config: AdyenConfig): Promise<Result<PayoutResponse>> {
     return post(`${urls.payment(config)}/authorise3d`, params, { config });
   },
-  authorise3ds2(params: CreatePaymentRequest, config: AdyenConfig): Promise<Result<PayoutResponse>> {
+  authorise3ds2(
+    params: CreatePaymentRequest,
+    config: AdyenConfig,
+  ): Promise<Result<PayoutResponse>> {
     return post(`${urls.payment(config)}/authorise3ds2`, params, { config });
   },
   getAuthenticationResult(
@@ -391,19 +418,34 @@ export const classicPayments = {
   ): Promise<Result<{ threeDS2Result?: Record<string, string> }>> {
     return post(`${urls.payment(config)}/retrieve3ds2Result`, params, { config });
   },
-  capture(params: ModificationRequest & { merchantAccount: string; originalReference: string }, config: AdyenConfig): Promise<Result<PayoutResponse>> {
+  capture(
+    params: ModificationRequest & { merchantAccount: string; originalReference: string },
+    config: AdyenConfig,
+  ): Promise<Result<PayoutResponse>> {
     return post(`${urls.payment(config)}/capture`, params, { config });
   },
-  cancel(params: ModificationRequest & { merchantAccount: string; originalReference: string }, config: AdyenConfig): Promise<Result<PayoutResponse>> {
+  cancel(
+    params: ModificationRequest & { merchantAccount: string; originalReference: string },
+    config: AdyenConfig,
+  ): Promise<Result<PayoutResponse>> {
     return post(`${urls.payment(config)}/cancel`, params, { config });
   },
-  refund(params: ModificationRequest & { merchantAccount: string; originalReference: string }, config: AdyenConfig): Promise<Result<PayoutResponse>> {
+  refund(
+    params: ModificationRequest & { merchantAccount: string; originalReference: string },
+    config: AdyenConfig,
+  ): Promise<Result<PayoutResponse>> {
     return post(`${urls.payment(config)}/refund`, params, { config });
   },
-  cancelOrRefund(params: ModificationRequest & { merchantAccount: string; originalReference: string }, config: AdyenConfig): Promise<Result<PayoutResponse>> {
+  cancelOrRefund(
+    params: ModificationRequest & { merchantAccount: string; originalReference: string },
+    config: AdyenConfig,
+  ): Promise<Result<PayoutResponse>> {
     return post(`${urls.payment(config)}/cancelOrRefund`, params, { config });
   },
-  technicalCancel(params: ModificationRequest & { merchantAccount: string; originalReference: string }, config: AdyenConfig): Promise<Result<PayoutResponse>> {
+  technicalCancel(
+    params: ModificationRequest & { merchantAccount: string; originalReference: string },
+    config: AdyenConfig,
+  ): Promise<Result<PayoutResponse>> {
     return post(`${urls.payment(config)}/technicalCancel`, params, { config });
   },
   adjustAuthorisation(
@@ -413,7 +455,13 @@ export const classicPayments = {
     return post(`${urls.payment(config)}/adjustAuthorisation`, params, { config });
   },
   donate(
-    params: { merchantAccount: string; originalReference: string; donationAccount: string; amount: Amount; reference: string },
+    params: {
+      merchantAccount: string;
+      originalReference: string;
+      donationAccount: string;
+      amount: Amount;
+      reference: string;
+    },
     config: AdyenConfig,
   ): Promise<Result<PayoutResponse>> {
     return post(`${urls.payment(config)}/donate`, params, { config });
@@ -518,7 +566,10 @@ function classicHopUrl(config: AdyenConfig): string {
 export const classicHop = {
   getOnboardingUrl: (p: ClassicReq, c: AdyenConfig): Promise<Result<{ redirectUrl?: string }>> =>
     post(`${classicHopUrl(c)}/getOnboardingUrl`, p, { config: c }),
-  getPciQuestionnaireUrl: (p: ClassicReq, c: AdyenConfig): Promise<Result<{ redirectUrl?: string }>> =>
+  getPciQuestionnaireUrl: (
+    p: ClassicReq,
+    c: AdyenConfig,
+  ): Promise<Result<{ redirectUrl?: string }>> =>
     post(`${classicHopUrl(c)}/getPciQuestionnaireUrl`, p, { config: c }),
 };
 
